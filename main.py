@@ -13,20 +13,20 @@ def save_notes(notes):
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(notes, f, indent=2, ensure_ascii=False)
 
-def rename_note(notes):
-    print("\n--- ИЗМЕНЕНИЕ НАЗВАНИЯ ---")
+def delete_note(notes):
+    print("\n--- УДАЛЕНИЕ ЗАМЕТКИ ---")
     try:
         note_id = int(input("ID заметки: "))
     except ValueError:
         print("ID должен быть числом")
         return
 
-    for note in notes:
+    for i, note in enumerate(notes):
         if note["id"] == note_id:
-            new_title = input("Новое название: ")
-            note["title"] = new_title
+            title = note["title"]
+            del notes[i]
             save_notes(notes)
-            print(f"Название изменено на '{new_title}'")
+            print(f"Заметка '{title}' удалена")
             return
 
     print(f"Заметка с ID {note_id} не найдена")
@@ -42,19 +42,18 @@ def main():
     notes = load_notes()
     while True:
         print("\n=== ЗАМЕТКИ ===")
-        print("1. Изменить название")
+        print("1. Удалить заметку")
         print("2. Показать все")
         print("3. Выход")
 
         choice = input("Выберите: ")
 
         if choice == "1":
-            rename_note(notes)
+            delete_note(notes)
         elif choice == "2":
             show_notes(notes)
         elif choice == "3":
             break
-
 
 if __name__ == "__main__":
     main()
