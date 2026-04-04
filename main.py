@@ -27,17 +27,35 @@ def create_note(notes):
     save_notes(notes)
     print(f"Заметка '{title}' создана с ID {new_id}")
 
+def rename_note(notes):
+    print("\n--- ИЗМЕНЕНИЕ НАЗВАНИЯ ---")
+    try:
+        note_id = int(input("ID заметки: "))
+    except ValueError:
+        print("ID должен быть числом")
+        return
+    for note in notes:
+        if note["id"] == note_id:
+            new_title = input("Новое название: ")
+            note["title"] = new_title
+            save_notes(notes)
+            print(f"Название изменено на '{new_title}'")
+            return
+    print(f"Заметка с ID {note_id} не найдена")
+
 def main():
     notes = load_notes()
     while True:
         print("\n=== ЗАМЕТКИ ===")
         print("1. Создать заметку")
+        print("1. Изменить название")
         print("2. Выход")
 
         choice = input("Выберите: ")
 
         if choice == "1":
             create_note(notes)
+            rename_note(notes)
         elif choice == "2":
             break
 
